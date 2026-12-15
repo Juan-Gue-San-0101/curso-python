@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Playa Delfines",
+        "municipio": "Benito Juárez",
+        "estado": "Quintana Roo",
+        "nivel_sargazo": "alto",
+        "fecha_reporte": "2026-12-14",
+        "toneladas_estimadas": 120.5
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.779,
+          21.0596
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Puerto Morelos - Ventana al Mar",
+        "municipio": "Puerto Morelos",
+        "estado": "Quintana Roo",
+        "nivel_sargazo": "medio",
+        "fecha_reporte": "2026-12-14",
+        "toneladas_estimadas": 45.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -86.8753,
+          20.8483
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Playa Fundadores",
+        "municipio": "Solidaridad",
+        "estado": "Quintana Roo",
+        "nivel_sargazo": "alto",
+        "fecha_reporte": "2026-12-14",
+        "toneladas_estimadas": 98.2
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.0747,
+          20.6213
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Tulum Zona Costera",
+        "municipio": "Tulum",
+        "estado": "Quintana Roo",
+        "nivel_sargazo": "bajo",
+        "fecha_reporte": "2026-12-14",
+        "toneladas_estimadas": 12.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.4654,
+          20.2114
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "nombre": "Mahahual",
+        "municipio": "Othón P. Blanco",
+        "estado": "Quintana Roo",
+        "nivel_sargazo": "medio",
+        "fecha_reporte": "2026-12-14",
+        "toneladas_estimadas": 30.0
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -87.7167,
+          18.7167
+        ]
+      }
+    }
+  ]
+}
