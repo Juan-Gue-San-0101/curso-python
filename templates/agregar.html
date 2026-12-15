@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Agregar reporte de sargazo</title>
+</head>
+<body>
+  <h2>Nuevo reporte de sargazo</h2>
+  <form method="post">
+    <label>Nombre del lugar: <input name="nombre" required></label><br><br>
+    <label>Municipio: <input name="municipio" required></label><br><br>
+    <label>Estado: <input name="estado" value="Quintana Roo" required></label><br><br>
+    <label>Latitud: <input name="lat" type="number" step="any" required></label><br><br>
+    <label>Longitud: <input name="lon" type="number" step="any" required></label><br><br>
+    <label>Nivel de sargazo:
+      <select name="nivel_sargazo">
+        <option value="bajo">Bajo</option>
+        <option value="medio">Medio</option>
+        <option value="alto">Alto</option>
+      </select>
+    </label><br><br>
+    <label>Fecha: <input name="fecha_reporte" type="date" required></label><br><br>
+    <label>Toneladas estimadas: <input name="toneladas_estimadas" type="number" step="any" required></label><br><br>
+    <button type="submit">Guardar reporte</button>
+  </form>
+  <p><a href="/">Volver al mapa</a></p>
+</body>
+</html>

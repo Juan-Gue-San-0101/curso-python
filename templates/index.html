@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <title>Geoportal de Sargazo</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        #mapa { height: 90vh; } /* el mapa necesita altura */
+    </style>
+</head>
+<body>
+     <h2>Geoportal de Sargazo - Quintana Roo</h2>
+     <p>
+  <a href="/agregar">+ Agregar reporte</a>
+  &nbsp;|&nbsp; Filtrar:
+  <label><input class="filtro" type="checkbox" value="alto" checked onchange="dibujar()"> Alto</label>
+  <label><input class="filtro" type="checkbox" value="medio" checked onchange="dibujar()"> Medio</label>
+  <label><input class="filtro" type="checkbox" value="bajo" checked onchange="dibujar()"> Bajo</label>
+</p>
+  <div id="mapa"></div>
+
+  <!-- JS de Leaflet -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+   <script>
+    // 1) Crear mapa centrado en Quintana Roo
+    const mapa = L.map("mapa").setView([20.5, -87.2], 8);
+
+    // 2) Capa base (OpenStreetMap)
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap"
+    }).addTo(mapa);
+
+    let capaPuntos = null;
+    let datosGeojson = null;
+
+    function colorPorNivel(nivel) {
+       if (nivel === "alto") return "red";
+       if (nivel === "medio") return "orange";
+       return "green"; // bajo
+    }
+
+    function dibujar() {
+        if (capaPuntos) mapa.removeLayer(capaPuntos);
+
+        const niveles = [...document.querySelectorAll(".filtro:checked")].map(c => c.value);
+
+        capaPuntos = L.geoJSON(datosGeojson, {
+            filter: (feature) => niveles.includes(feature.properties.nivel_sargazo),
+            pointToLayer: (feature, latlng) => {
+                const nivel = feature.properties.nivel_sargazo;
+                return L.circleMarker(latlng, {
+                    radius: 9,
+                    color: colorPorNivel(nivel),
+                    fillColor: colorPorNivel(nivel),
+                    fillOpacity: 0.8,
+                });
+            },
+        onEachFeature: (feature, layer) => {
+            const p = feature.properties;
+            layer.bindPopup(
+                `<b>${p.nombre}</b><br>` +
+                 `${p.municipio}, ${p.estado}<br>` +
+                 `Nivel: ${p.nivel_sargazo}<br>` +
+                 `Toneladas: ${p.toneladas_estimadas}<br>` +
+                 `Fecha: ${p.fecha_reporte}`
+            );
+        }
+    }).addTo(mapa);
+}
+
+    // 3) Pedir datos a TU API (la ruta que hiciste en app.py)
+    fetch("/api/sargazo")
+      .then((r) => r.json())
+      .then((geojson) => {
+         datosGeojson = geojson;
+        dibujar();
+      });
+  </script>
+
+
+</body>
+</html>

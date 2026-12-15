@@ -4,3 +4,6 @@
 venv/
 .env
 .ipynb_checkpoints/
+
+*.db
+sargazo_desde_db.geojson
